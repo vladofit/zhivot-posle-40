@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<!-- Страница лид-магнита. Шаблон: практикум «Антихрупкая система продаж», Dmitriymarketing. -->
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как убрать живот после 40 без голодовок: найдите свои лишние калории за 5 дней · Влад Татаринов</title>
+  <meta name="description" content="Почему живот не уходит, даже когда вы едите «правильно», и как за несколько дней увидеть, где у вас набегают лишние калории. В конце простой шаблон дневника.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Как убрать живот после 40 без голодовок: найдите свои лишние калории за 5 дней">
+  <meta property="og:description" content="Почему живот не уходит, даже когда вы едите «правильно», и как за несколько дней увидеть, где у вас набегают лишние калории. В конце простой шаблон дневника.">
+  <meta property="og:image" content="img/cover.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* Палитра: графит и оранжевый (фирменный акцент @vladofit) */
+    :root{
+      --bg:#FAFAF7;--surface:#FFFFFF;--surface2:#F1F0EC;--border:#E6E4DE;
+      --text:#1A1A1A;--muted:#66655F;--accent:#D47A00;--accent-ink:#141414;
+      --accent-soft:rgba(255,184,0,.16);--good:#2E8B4E;--bad:#C0504D;
+      --shadow:0 18px 50px rgba(20,20,20,.07);
+    }
+    
+    html[data-theme="dark"]{
+      --bg:#0E0E10;--surface:#17171A;--surface2:#202024;--border:#2C2C31;
+      --text:#EDEDED;--muted:#9A9AA0;--accent:#FFB800;--accent-ink:#141414;
+      --accent-soft:rgba(255,184,0,.14);--good:#6BCB8B;--bad:#E58A85;
+      --shadow:0 18px 50px rgba(0,0,0,.3);
+    }
+
+    /* ===== База ===== */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:84px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.72;-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+    a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+    strong{font-weight:800}
+    em{font-style:italic;font-weight:500}
+    img{max-width:100%;display:block}
+    .progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:100}
+
+    /* ===== Шапка: имя эксперта или проекта + кнопки ===== */
+    header.site{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+    .head{max-width:960px;height:64px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{font-size:15px;font-weight:900;letter-spacing:-.4px;white-space:nowrap;text-decoration:none;color:var(--text)}
+    .logo span{color:var(--accent)}
+    .actions{display:flex;gap:8px}
+    .btn{height:38px;border:1px solid var(--border);border-radius:999px;background:var(--surface2);color:var(--text);font:700 12px 'Montserrat',sans-serif;padding:0 14px;cursor:pointer}
+    .btn:hover{border-color:var(--accent)}
+
+    main{max-width:960px;margin:0 auto;padding:0 24px 80px}
+    article{max-width:780px;margin:0 auto}
+
+    /* ===== Первый экран ===== */
+    .hero{padding:60px 0 36px;border-bottom:1px solid var(--border);max-width:860px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 12px;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(34px,6vw,60px);letter-spacing:-2px;line-height:1.06;margin:18px 0 18px;font-weight:900}
+    .lead{font-size:clamp(17px,2.2vw,21px);line-height:1.55;color:var(--muted);font-style:italic;font-weight:500;margin:0}
+    .author-chip{display:flex;align-items:center;gap:12px;margin-top:26px}
+    .author-chip .ava{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:900;overflow:hidden}
+    .author-chip .ava img{width:100%;height:100%;object-fit:cover}
+    .author-chip b{display:block;font-size:14px}.author-chip span{font-size:12.5px;color:var(--muted)}
+
+    /* ===== Зацеп и главное обещание ===== */
+    .intro{margin:34px 0 0}
+    .intro p{font-size:18px;line-height:1.65}
+    .promise{display:grid;grid-template-columns:1.3fr .9fr;gap:14px;margin:26px 0 0}
+    .card{padding:22px 24px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+    .card.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+    .card .label{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;font-weight:900;opacity:.75;margin-bottom:10px}
+    .card ul{margin:0;padding-left:18px}.card li{margin:6px 0;font-weight:600;font-size:15px}
+    .card p{margin:0;font-weight:600;font-size:15px;line-height:1.55}
+
+    /* ===== Содержание ===== */
+    .toc{margin:34px 0 52px;padding:20px 22px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
+    .toc h2{margin:0 0 12px;font-size:17px;letter-spacing:-.3px}
+    .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+    .toc a{font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:600}.toc a:hover{color:var(--accent)}
+
+    /* ===== Разделы ===== */
+    section{margin:0 0 64px}
+    .kicker{color:var(--accent);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:8px}
+    h2{font-size:clamp(26px,4vw,38px);line-height:1.15;letter-spacing:-1.2px;margin:0 0 22px;font-weight:900}
+    h3{font-size:21px;line-height:1.3;letter-spacing:-.4px;margin:32px 0 12px;font-weight:800}
+    p{margin:0 0 16px}
+    .big{font-size:20px;line-height:1.58;font-weight:600}
+    ul,ol{padding-left:22px;margin:12px 0 20px}li{margin:7px 0;padding-left:3px}
+    hr.sep{border:0;border-top:1px solid var(--border);margin:56px 0}
+
+    /* Выноска: важное замечание, предупреждение, «этот список общий» */
+    .callout{margin:24px 0;padding:20px 22px;border-radius:16px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent)}
+    .callout .cap{font-size:10.5px;font-weight:900;color:var(--accent);letter-spacing:1.1px;text-transform:uppercase;margin-bottom:6px}
+    .callout p:last-child{margin-bottom:0}
+    .callout.warn{border-left-color:var(--bad)}.callout.warn .cap{color:var(--bad)}
+
+    /* Главная мысль (> 💡 в статье) */
+    blockquote{margin:28px 0;padding:24px 26px;border-radius:20px;background:var(--accent);color:var(--accent-ink);font-size:clamp(19px,2.6vw,24px);line-height:1.42;font-weight:800;letter-spacing:-.3px}
+    blockquote p{margin:0}
+
+    /* Миф: что кажется / как на самом деле / вывод */
+    .myth{margin:22px 0 30px}
+    .myth h3{margin-top:0}
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .panel{padding:18px 20px;border-radius:16px;border:1px solid var(--border);background:var(--surface)}
+    .panel .tag{font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+    .panel.seems{border-top:4px solid var(--bad)}.panel.seems .tag{color:var(--bad)}
+    .panel.truth{border-top:4px solid var(--good)}.panel.truth .tag{color:var(--good)}
+    .panel p{margin:0;font-size:15px}
+    .verdict{margin-top:12px;padding:14px 18px;border-radius:14px;background:var(--accent-soft);font-weight:700;font-size:15px}
+
+    /* Цепочка причин (1️⃣ ⬇️ 2️⃣ в статье) */
+    .chain{display:grid;gap:0;margin:24px 0}
+    .link{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
+    .link .n{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:900}
+    .link b{display:block;margin-bottom:2px}.link span{color:var(--muted);font-size:14.5px}
+    .down{justify-self:center;width:2px;height:22px;background:var(--accent);opacity:.45;margin-left:-0px}
+    .link.final{border-color:var(--accent);background:var(--accent-soft)}
+
+    /* Шаги, упражнения, проверка: карточка с номером и местом под медиа */
+    .steps{display:grid;gap:14px;margin:24px 0}
+    .step+.step,.step+.callout{margin-top:14px}
+    .step{border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+    .step-body{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 20px}
+    .step .n{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:900}
+    .step h3{margin:4px 0 8px;font-size:18px}
+    .step p,.step li{font-size:15px}.step p:last-child{margin-bottom:0}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+    .meta span{font-size:12px;font-weight:700;color:var(--muted);background:var(--surface2);border-radius:999px;padding:4px 10px}
+
+    /* Скриншот или фото */
+    figure.shot{margin:22px 0;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface)}
+    figure.shot img{width:100%;height:auto;cursor:zoom-in}
+    figure.shot figcaption{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid var(--border)}
+    .step figure.shot{margin:0;border:0;border-top:1px solid var(--border);border-radius:0}
+    .gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+    .gallery figure.shot{margin:0}
+
+    /* Видео 16:9 */
+    .video{margin:22px 0;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:16/9}
+    .video iframe,.video video{width:100%;height:100%;border:0;display:block}
+    .step .video{margin:0;border:0;border-top:1px solid var(--border);border-radius:0}
+
+    /* Место под медиа, если файла или ссылки пока нет */
+    .ph{display:grid;place-items:center;align-content:center;text-align:center;gap:6px;padding:28px 18px;min-height:180px;background:repeating-linear-gradient(135deg,var(--surface2) 0 12px,var(--surface) 12px 24px);color:var(--muted);font-size:13.5px;font-weight:600}
+    .ph b{color:var(--text);font-size:14px}
+    .video .ph{height:100%;min-height:0}
+
+    /* История клиента: с чем пришёл / что сделали / что изменилось */
+    .story{margin:22px 0;padding:22px 24px;border-radius:18px;border:1px solid var(--border);background:var(--surface)}
+    .story h3{margin:0 0 12px}
+    .story dl{margin:0;display:grid;gap:10px}
+    .story dt{font-size:10.5px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--accent)}
+    .story dd{margin:0;font-size:15px}
+
+    /* Кто я */
+    .author{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;padding:22px;border-radius:20px;border:1px solid var(--border);background:var(--surface);margin:20px 0 0}
+    .author .photo{width:120px;height:120px;border-radius:18px;background:var(--accent-soft);overflow:hidden;display:grid;place-items:center;color:var(--accent);font-weight:900;font-size:34px}
+    .author .photo img{width:100%;height:100%;object-fit:cover}
+    .author ul{margin:8px 0 0}
+
+    /* Финальный оффер */
+    .cta{margin:24px 0 0;padding:30px 28px;border-radius:24px;background:var(--accent);color:var(--accent-ink)}
+    .cta h2{color:var(--accent-ink);margin-bottom:14px}
+    .cta p{font-size:16px}
+    .cta ul{margin:10px 0 22px}
+    .cta .button{display:inline-block;background:var(--accent-ink);color:var(--accent);font-weight:900;font-size:15px;text-decoration:none;padding:15px 26px;border-radius:999px}
+    .cta .alt{display:block;margin-top:14px;font-size:13.5px;opacity:.85}
+
+    footer{max-width:780px;margin:0 auto;padding-top:28px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+
+    /* Просмотр картинки крупно */
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:200;padding:20px;cursor:zoom-out}
+    .lightbox.open{display:grid}.lightbox img{max-height:92vh;border-radius:10px}
+
+    @media(max-width:720px){
+      .head,main{padding-left:16px;padding-right:16px}
+      .hero{padding-top:40px}h1{letter-spacing:-1.2px}
+      .promise,.compare,.toc-grid,.gallery{grid-template-columns:1fr}
+      .author{grid-template-columns:1fr}.author .photo{width:96px;height:96px}
+      .top-text{display:none}section{margin-bottom:52px}.big{font-size:18px}
+      .cta{padding:24px 20px}
+    }
+
+    /* Таблица шаблона дневника и фото до/после */
+    .table-wrap{overflow-x:auto;margin:10px 0 14px}
+    table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+    th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:var(--surface2);font-weight:800}
+    .gallery figure.shot img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+    .cta .alt a{text-decoration:underline}
+  </style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="site">
+  <div class="head">
+    <a class="logo" href="#top">ВЛАД <span>ТАТАРИНОВ</span></a>
+    <div class="actions">
+      <button class="btn top-text" onclick="document.querySelector('.toc').scrollIntoView()">Содержание</button>
+      <button class="btn" id="themeBtn" aria-label="Сменить тему">☾</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <span class="eyebrow">Бесплатный разбор · питание после 40</span>
+    <h1>Как убрать живот после 40 без голодовок: найдите свои лишние калории за 5 дней</h1>
+    <p class="lead">Почему живот не уходит, даже когда вы едите «правильно», и как за несколько дней увидеть, где у вас набегают лишние калории. В конце простой шаблон дневника, с которого можно начать сегодня.</p>
+    <div class="author-chip"><div class="ava"><img src="img/author.jpg" alt="Влад Татаринов"></div><div><b>Влад Татаринов</b><span>онлайн-тренер и нутрициолог</span></div></div>
+  </section>
+
+  <article>
+    <div class="intro">
+      <p>Если вам за 40, вы уже перешли на «здоровую» еду, убрали фастфуд и сладкое, может быть, даже пробовали считать калории, а живот всё равно на месте, дело не в возрасте и не в гормонах.</p>
+      <p><strong>Скорее всего, вы до сих пор едите больше, чем тратите. Просто не видите, где именно.</strong></p>
+      <p>В этой статье покажу, где чаще всего прячутся лишние калории и как найти свои, не садясь на голодную диету.</p>
+    </div>
+
+    <div class="promise">
+      <div class="card accent"><div class="label">Что вы узнаете из этой статьи</div>
+        <ul>
+          <li>почему живот после 40 не уходит, даже если вы едите здоровую еду;</li>
+          <li>какую ошибку в питании я вижу чаще всего и почему из-за неё вечером тянет переедать;</li>
+          <li>с чего начать, чтобы живот начал уходить без голода и запретов.</li>
+        </ul>
+      </div>
+      <div class="card"><div class="label">В конце</div><p>А в конце я дам <strong>простой шаблон пищевого дневника.</strong> За 5-7 дней он покажет, куда у вас уходят лишние калории.</p></div>
+    </div>
+
+    <nav class="toc">
+      <h2>Содержание</h2>
+      <div class="toc-grid">
+        <a href="#me">1. Кто я</a>
+        <a href="#frame">2. Живот растёт, хотя вы «едите нормально»</a>
+        <a href="#why">3. Почему кажется, что дело в возрасте</a>
+        <a href="#chain">4. Почему живот на самом деле не уходит</a>
+        <a href="#method">5. Мой подход: сытый дефицит</a>
+        <a href="#diary">6. С чего начать: пищевой дневник</a>
+        <a href="#story">7. Как это выглядит на практике</a>
+        <a href="#check">8. Проверка прямо сейчас</a>
+        <a href="#next">9. Бесплатный разбор дневника</a>
+      </div>
+    </nav>
+
+    <section id="me">
+      <div class="kicker">Кто я</div>
+      <div class="author">
+        <div class="photo"><img src="img/author.jpg" alt="Влад Татаринов, онлайн-тренер"></div>
+        <div>
+          <p><strong>Меня зовут Влад, я персональный фитнес-тренер и нутрициолог.</strong></p>
+          <ul>
+            <li>15 лет работаю тренером, через мои руки прошло больше 1000 клиентов;</li>
+            <li>помогаю убрать живот и подтянуть тело без голодовок и жёстких диет;</li>
+            <li>не заставляю клиентов считать калории, а учу разбираться в еде.</li>
+          </ul>
+          <p>Я веду клиентов онлайн: выстраиваю тренировки и питание, каждый день разбираю тарелки с едой по фото. В конце расскажу, как прислать мне свой дневник питания на бесплатный разбор.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="frame">
+      <div class="kicker">Знакомая ситуация</div>
+      <h2>Живот растёт, хотя вы уже «едите нормально»</h2>
+      <p class="big">Ситуация знакомая многим после 40:</p>
+      <ul>
+        <li>вы стали следить за едой;</li>
+        <li>меньше фастфуда и сладкого, больше «полезного»;</li>
+        <li>а ремень застёгивается на ту же дырку, что и полгода назад.</li>
+      </ul>
+      <p>Обычно вы объясняете себе это так:</p>
+      <ol>
+        <li>После 40 метаболизм уже не тот, возраст, плюс гормоны.</li>
+        <li>У меня просто нет силы воли.</li>
+      </ol>
+      <div class="callout warn"><div class="cap">Тупик</div><p><strong>Опасность в том, что оба объяснения ведут в тупик.</strong> С возрастом ничего не сделаешь, а «нет силы воли» звучит как приговор. И человек либо садится на ещё более жёсткую диету, либо забивает.</p></div>
+      <p>С этим ко мне приходят постоянно. И почти всегда причина оказывается гораздо проще и понятнее, чем возраст. Сейчас покажу, в чём она.</p>
+    </section>
+
+    <section id="why">
+      <div class="kicker">Привычный путь</div>
+      <h2>Почему кажется, что дело в возрасте</h2>
+      <p class="big">Логика понятная. В 25 можно было есть что угодно, и живота не было. После 40 едите так же или даже лучше, а живот растёт. Значит, что-то сломалось внутри.</p>
+      <p>Отсюда обычно три дороги.</p>
+      <p><strong>Первая: урезать еду жёстче.</strong> 1200 калорий, без ужина, без углеводов. Две-три недели вы держитесь, потом срыв, и за выходные съедаете всё, от чего отказывались. Живот возвращается, часто с запасом.</p>
+      <p><strong>Вторая: начинать с понедельника.</strong> Каждый срыв заканчивается мыслью «я слабак», и в понедельник всё сначала. И так по кругу.</p>
+      <p><strong>Третья: перейти на «правильное питание».</strong> Грудка, овощи, орехи, авокадо, гранола, кофе вместо сладкого. Или скачать приложение и считать калории. Вы едите здоровую еду, а живот стоит. И вот тут обиднее всего: «Я же ем правильно. Почему я не худею?»</p>
+      <div class="callout"><div class="cap">Это не ваша вина</div>
+        <p><strong>Это не слабость и не возраст.</strong> Вам годами говорили, что худеют на «правильных» продуктах и нужна сила воли. Про то, как на самом деле уходит жир, никто толком не объяснял.</p>
+        <p>Любой человек на вашем месте сделал бы то же самое.</p>
+      </div>
+    </section>
+
+    <section id="chain">
+      <div class="kicker">Как на самом деле</div>
+      <h2>Почему живот на самом деле не уходит</h2>
+      <p>Как бы банально это ни звучало, причина одна.</p>
+      <p class="big"><strong>Живот не уходит, потому что нет дефицита калорий. Вы можете поменять продукты, но по-прежнему получать с едой больше энергии, чем тратите.</strong></p>
+      <p>Живот это запас жира. Он начинает уходить, только когда тело получает с едой меньше энергии, чем тратит за день, и добирает недостающее из запасов. Возраст и гормоны это правило не отменяют.</p>
+      <p>Вот как дефицит теряется у человека, который уверен, что ест правильно 👇</p>
+      <div class="chain">
+        <div class="link"><div class="n">1</div><div><b>«Правильная» еда тоже бывает калорийной.</b><span>Орехи, масло в салате, гранола, сухофрукты, большие порции. Всё это полезно, но калорий в этом много. А если калории считают, то часто с ошибками: что-то забыли записать, что-то взвесили на глаз.</span></div></div>
+        <div class="down"></div>
+        <div class="link"><div class="n">2</div><div><b>Днём нормальной еды почти нет.</b><span>Это классика, которую я вижу постоянно. Начав худеть, человек пропускает основные приёмы пищи. Вместо завтрака и обеда перекусы и несколько чашек кофе.</span></div></div>
+        <div class="down"></div>
+        <div class="link"><div class="n">3</div><div><b>К вечеру приходит сильный голод.</b><span>Весь день вы экономили калории, недоедали. Но вечером карма настигает: сильное чувство голода в карман не спрячешь, и вы объедаетесь.</span></div></div>
+        <div class="down"></div>
+        <div class="link"><div class="n">4</div><div><b>Сверху ложатся напитки и перекусы.</b><span>Газировка, кофе с сиропом, бокал вина или пиво вечером. По отдельности кажется мелочью, но за неделю из этих мелочей набегает огромное количество ненужных калорий.</span></div></div>
+        <div class="down"></div>
+        <div class="link final"><div class="n">5</div><div><b>За неделю калорий столько же, сколько тратите, или больше.</b><span>Дефицита нет. Живот на месте, хотя вы «едите здоровую еду». И кажется, что виноват возраст.</span></div></div>
+      </div>
+      <blockquote><p>Дело не в возрасте и не в силе воли. Чтобы живот начал уходить, нужно увидеть, где у вас набегают лишние калории, и убрать именно их.</p></blockquote>
+    </section>
+
+    <section id="method">
+      <div class="kicker">Мой подход</div>
+      <h2>Сытый дефицит</h2>
+      <p class="big">Самое частое, что я слышу, когда говорю про дефицит: «Значит, опять голодать?» Нет.</p>
+      <p>Я делаю так, чтобы человек никогда не чувствовал голода и был постоянно сыт. Для этого два правила:</p>
+      <div class="steps">
+        <div class="step"><div class="step-body"><div class="n">1</div><div><h3>Основные приёмы пищи без длинных промежутков между ними.</h3><p>Не перекусы и кофе на бегу, а нормальная еда. Тогда к вечеру нет зверского голода, и нечему срываться.</p></div></div></div>
+        <div class="step"><div class="step-body"><div class="n">2</div><div><h3>Еды на тарелке столько же, но меньше по калориям.</h3><p>Порция не уменьшается, меняется то, из чего она собрана.</p></div></div></div>
+      </div>
+      <p>Именно поэтому жёсткие диеты и не работают: голод рано или поздно побеждает. А когда вы сыты, держать дефицит можно месяцами.</p>
+    </section>
+
+    <section id="diary">
+      <div class="kicker">С чего начать</div>
+      <h2>Пищевой дневник на 5-7 дней</h2>
+      <p class="big">Прежде чем что-то менять в питании, нужно увидеть, как вы едите на самом деле. Не как вам кажется, а как есть.</p>
+      <p>Для этого начните вести пищевой дневник. <strong>Записывайте буквально всё, что съели и выпили за день, 5-7 дней подряд.</strong></p>
+      <h3>Что важно при записи</h3>
+      <ul>
+        <li><strong>Записывайте всё.</strong> Масло, соусы, кусочек с тарелки ребёнка, горсть орехов, печенье к кофе.</li>
+        <li><strong>Записывайте напитки.</strong> Кофе, чай с сахаром, газировку, сок, алкоголь.</li>
+        <li><strong>Записывайте сразу,</strong> а не вечером по памяти: к вечеру половина перекусов забывается.</li>
+        <li><strong>Ничего не меняйте специально.</strong> Ешьте, как обычно. Задача дневника не похудеть за неделю, а увидеть картину.</li>
+      </ul>
+      <h3>На что смотреть в первую очередь</h3>
+      <p>Через 5-7 дней посмотрите на записи и ответьте себе на четыре вопроса:</p>
+      <ol>
+        <li><strong>Сколько у вас было основных приёмов пищи?</strong> И не было ли длинных промежутков, когда вы днём почти не ели?</li>
+        <li><strong>Сколько было перекусов и из чего они состояли?</strong></li>
+        <li><strong>Что вы пили?</strong> Газировка с сахаром, кофе с сиропом, сок, алкоголь. Сколько раз за неделю?</li>
+        <li><strong>Когда вы едите больше всего:</strong> днём или вечером?</li>
+      </ol>
+      <p>Чаще всего уже на этом шаге видно, где у человека набегают лишние калории. Как правило, это перекусы и напитки.</p>
+      <div class="callout"><div class="cap">Граница дневника</div><p><strong>Дневник покажет, где у вас лишнее.</strong> Но он не скажет, сколько приёмов пищи нужно именно вам и как собрать тарелку так, чтобы еды было столько же, а калорий меньше. Дальше в рационе ещё многое нужно настроить. Этим я занимаюсь с клиентами в онлайн-сопровождении: каждый день смотрю тарелки по фото и подсказываю, что поменять.</p></div>
+    </section>
+
+    <section id="story">
+      <div class="kicker">Из практики</div>
+      <h2>Как это выглядит на практике</h2>
+      <div class="gallery">
+        <figure class="shot"><img src="img/oleg-before.jpg" alt="Олег до: вес 112 кг" loading="lazy"><figcaption>До: 112 кг</figcaption></figure>
+        <figure class="shot"><img src="img/oleg-after.jpg" alt="Олег после: вес 85 кг" loading="lazy"><figcaption>После: 85 кг</figcaption></figure>
+      </div>
+      <div class="story"><h3>Олег, минус 27 кг</h3>
+        <dl>
+          <dt>С чем пришёл</dt><dd>Олег, вес 112 кг. Удалённая работа, минимум движения, переезд в другую страну и стресс. Он сам не заметил, как набрал столько лишнего.</dd>
+          <dt>Что сделали</dt><dd>Определились с количеством приёмов пищи и перекусами, добавили активности. Я объяснил, как снизить калорийность рациона, не уменьшая количество еды на тарелке и сохраняя чувство сытости, и как оставить в рационе вкусняхи.</dd>
+          <dt>Что изменилось</dt><dd>Со 112 до 85 кг, минус 27 кг. Сейчас Олег продолжает тренироваться и держит форму сам.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="check">
+      <div class="kicker">Сделайте сегодня</div>
+      <h2>Проверка, которую можно сделать прямо сейчас</h2>
+      <div class="steps">
+        <div class="step"><div class="step-body"><div class="n">1</div><div>
+          <h3>Вспомните вчерашний день.</h3>
+          <p>❓ Сколько у вас было нормальных приёмов пищи: завтрак, обед, ужин?</p>
+          <p>❓ Сколько было перекусов, чашек кофе и «кусочков на бегу»?</p>
+          <p>❓ Когда вы съели больше всего: днём или вечером?</p>
+          <p>Если днём были в основном кофе и перекусы, а вечером вы наелись досыта, скорее всего, вы узнали ту самую классическую ошибку.</p>
+        </div></div></div>
+        <div class="step"><div class="step-body"><div class="n">2</div><div>
+          <h3>Начните дневник сегодня.</h3>
+          <p>Вот простой шаблон. Его можно вести в заметках телефона или в блокноте:</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Время</th><th>Что съел или выпил</th><th>Сколько примерно</th><th>Приём пищи, перекус или напиток</th></tr></thead>
+            <tbody>
+              <tr><td>8:30</td><td>Кофе с молоком и сахаром</td><td>1 чашка</td><td>напиток</td></tr>
+              <tr><td>11:00</td><td>Печенье</td><td>3 штуки</td><td>перекус</td></tr>
+              <tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+            </tbody>
+          </table></div>
+          <p>Время и продукты в строках для примера, записывайте свои.</p>
+        </div></div></div>
+      </div>
+      <p><strong>Дневник покажет, где проблема.</strong> Но что делать с ней дальше именно вам, лучше разобрать вместе: у каждого свой режим, работа и привычки.</p>
+    </section>
+
+    <section id="next">
+      <div class="cta">
+        <h2>Если хотите, чтобы я посмотрел ваш дневник</h2>
+        <p>Пришлите мне свой дневник питания за 5-7 дней на <strong>бесплатный разбор.</strong></p>
+        <p><strong>Как это устроено.</strong> Вы ведёте дневник по шаблону выше и присылаете его мне. Я смотрю ваши записи и показываю, где у вас утекают лишние калории.</p>
+        <p><strong>Что вы узнаете на разборе:</strong></p>
+        <ul>
+          <li>где у вас лишние калории: в перекусах, напитках или порциях;</li>
+          <li>нет ли у вас ошибки «днём кофе, вечером переедание»;</li>
+          <li>что поменять в первую очередь, чтобы живот начал уходить без голода.</li>
+        </ul>
+        <p>Это не диета и не подсчёт калорий. Мы просто смотрим, как вы едите сейчас.</p>
+        <a class="button" href="https://ig.me/m/vladofit" target="_blank" rel="noopener">Напишите мне в директ Instagram слово ДНЕВНИК</a>
+        <span class="alt">Если вести дневник пока не готовы, напишите слово <strong>РАЗБОР</strong>, и я бесплатно разберу ваше питание по вашему рассказу: <a href="https://ig.me/m/vladofit" target="_blank" rel="noopener" style="color:inherit">ig.me/m/vladofit</a></span>
+      </div>
+    </section>
+  </article>
+
+  <footer>© 2026 Влад Татаринов · онлайн-тренер · <a href="https://www.instagram.com/vladofit/" target="_blank" rel="noopener">@vladofit</a></footer>
+</main>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+  /* Тема: запоминается в браузере */
+  const root=document.documentElement,themeBtn=document.getElementById('themeBtn');
+  try{const saved=localStorage.getItem('lm-theme');if(saved){root.dataset.theme=saved}}catch(e){}
+  const icon=()=>themeBtn.textContent=root.dataset.theme==='dark'?'☀':'☾';icon();
+  themeBtn.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';icon();try{localStorage.setItem('lm-theme',root.dataset.theme)}catch(e){}});
+  /* Прогресс чтения */
+  const bar=document.getElementById('progress');
+  addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+  /* Картинки крупно по клику */
+  const lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+  document.querySelectorAll('figure.shot img').forEach(i=>i.addEventListener('click',()=>{lbImg.src=i.src;lb.classList.add('open')}));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+</script>
+</body>
+</html>
